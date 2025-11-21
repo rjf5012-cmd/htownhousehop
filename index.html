@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Havertown House Hop | Celebrating 10 Years of Giving</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Havertown House Hop is a yearly community event raising money for great causes. Check out our 10-year impact and the charities we've supported." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --sunny: #ffd66b;
+      --aqua: #34d1bf;
+      --coral: #ff6f61;
+      --navy: #173753;
+      --text-main: #243b53;
+      --card-bg: #ffffff;
+      --shadow-soft: 0 12px 25px rgba(0, 0, 0, 0.08);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #fff4da 0, #fffaf5 40%, #fffaf3 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 250, 243, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 55, 83, 0.05);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: conic-gradient(from 180deg, var(--aqua), var(--sunny), var(--coral), var(--aqua));
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-icon::before {
+      content: "";
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.9), transparent 60%);
+      mix-blend-mode: screen;
+    }
+
+    .logo-icon span {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      z-index: 1;
+    }
+
+    .logo-text-main {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .logo-sub {
+      font-size: 0.75rem;
+      color: rgba(36, 59, 83, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--aqua), var(--coral));
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 1.75rem;
+      }
+
+      header {
+        position: static;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 223, 148, 0.55);
+      color: #9c6515;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-eyebrow span.badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.7rem;
+    }
+
+    h1.hero-title {
+      font-size: clamp(2.2rem, 3vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+      color: var(--navy);
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, var(--aqua), var(--coral));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: rgba(36, 59, 83, 0.8);
+      margin-bottom: 1.5rem;
+      max-width: 32rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-cta {
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, var(--aqua), var(--coral));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+    }
+
+    .hero-cta span.icon {
+      font-size: 1rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.85rem;
+      color: rgba(36, 59, 83, 0.85);
+    }
+
+    .hero-tagline strong {
+      font-weight: 600;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.78rem;
+      color: rgba(36, 59, 83, 0.75);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 0.5rem;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-meta span::before {
+      content: "•";
+      color: var(--coral);
+      font-size: 1.1em;
+    }
+
+    /* Total Raised Card */
+    .hero-card {
+      background: linear-gradient(145deg, #ffffff, #ffe6c4);
+      border-radius: 30px;
+      padding: 1.7rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 199, 120, 0.6);
+      isolation: isolate;
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    .hero-card::before {
+      width: 120px;
+      height: 120px;
+      background: rgba(52, 209, 191, 0.8);
+      top: -35px;
+      right: -30px;
+    }
+
+    .hero-card::after {
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 111, 97, 0.7);
+      bottom: -45px;
+      left: -40px;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(23, 55, 83, 0.8);
+      font-weight: 700;
+    }
+
+    .hero-card-pill {
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(23, 55, 83, 0.9);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-card-pill span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--aqua);
+    }
+
+    .total-amount {
+      font-size: clamp(2.1rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.15rem;
+    }
+
+    .total-amount span.currency {
+      font-size: 1.4rem;
+      margin-right: 0.1rem;
+    }
+
+    .total-caption {
+      font-size: 0.88rem;
+      color: rgba(23, 55, 83, 0.8);
+      margin-bottom: 0.75rem;
+    }
+
+    .years-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: center;
+      font-size: 0.8rem;
+      color: rgba(23, 55, 83, 0.8);
+      margin-bottom: 1rem;
+    }
+
+    .years-row strong {
+      font-weight: 600;
+    }
+
+    .years-row span.chip {
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed rgba(23, 55, 83, 0.15);
+      font-size: 0.78rem;
+    }
+
+    .progress-bar-wrap {
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      padding: 0.22rem;
+      box-shadow: inset 0 0 0 1px rgba(23, 55, 83, 0.07);
+      margin-bottom: 0.6rem;
+    }
+
+    .progress-bar {
+      height: 10px;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--aqua), var(--coral), var(--sunny));
+      width: 88%;
+    }
+
+    .impact-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      margin-top: 0.8rem;
+    }
+
+    .impact-item {
+      padding: 0.45rem 0.75rem;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      border: 1px solid rgba(23, 55, 83, 0.07);
+    }
+
+    .impact-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.65rem;
+      color: rgba(23, 55, 83, 0.65);
+      margin-bottom: 0.18rem;
+    }
+
+    .impact-value {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .impact-value span.accent {
+      color: var(--coral);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+      color: var(--navy);
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: rgba(36, 59, 83, 0.7);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-lead {
+      font-size: 0.95rem;
+      color: rgba(36, 59, 83, 0.85);
+      max-width: 40rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Impact timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .year-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      border: 1px solid rgba(23, 55, 83, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .year-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 223, 148, 0.5);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #9b5a12;
+      margin-bottom: 0.45rem;
+    }
+
+    .year-chip span.bubble {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--coral);
+    }
+
+    .year-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .year-body {
+      font-size: 0.84rem;
+      color: rgba(36, 59, 83, 0.85);
+    }
+
+    .timeline-note {
+      font-size: 0.78rem;
+      color: rgba(36, 59, 83, 0.65);
+      margin-top: 0.4rem;
+    }
+
+    /* Charities */
+    .charities-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 2fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .charities-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .charities-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid rgba(23, 55, 83, 0.06);
+    }
+
+    .charities-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.3rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .charities-list li {
+      padding: 0.55rem 0.7rem;
+      border-radius: 12px;
+      background: rgba(52, 209, 191, 0.08);
+      border: 1px solid rgba(52, 209, 191, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .charities-list li span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--aqua);
+      flex-shrink: 0;
+    }
+
+    .note-text {
+      font-size: 0.78rem;
+      color: rgba(36, 59, 83, 0.7);
+      margin-top: 0.7rem;
+    }
+
+    .quote-card {
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.2rem;
+      border: 1px dashed rgba(23, 55, 83, 0.18);
+      background: rgba(255, 255, 255, 0.75);
+      font-size: 0.9rem;
+    }
+
+    .quote-card p {
+      margin-bottom: 0.4rem;
+    }
+
+    .quote-card strong {
+      color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      padding: 1.5rem 1.5rem 2rem;
+      background: linear-gradient(120deg, rgba(52, 209, 191, 0.1), rgba(255, 223, 148, 0.35));
+      border-top: 1px solid rgba(23, 55, 83, 0.05);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: rgba(23, 55, 83, 0.8);
+    }
+
+    .footer-inner a {
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header>
+      <div class="nav-inner">
+        <div class="logo-mark">
+          <div class="logo-icon">
+            <span>HH</span>
+          </div>
+          <div>
+            <div class="logo-text-main">Havertown House Hop</div>
+            <div class="logo-sub">10 Years of Summer Giving</div>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <a href="#impact">Impact</a>
+          <a href="#charities">Charities</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero + Total Raised -->
+      <section class="hero">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="badge">10</span>
+            <span>Years running</span>
+          </div>
+          <h1 class="hero-title">
+            A summer house party that turned into a
+            <span class="hero-highlight">decade of giving.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Havertown House Hop brings neighbors, friends, and family together for one night of summertime fun — all while raising money for causes that matter.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#impact" class="hero-cta">
+              <span class="icon">⬇️</span>
+              View our impact
+            </a>
+            <div class="hero-tagline">
+              Over <strong>10 summers</strong> of backyard hangs, live music, and generous hearts.
+            </div>
+          </div>
+
+          <div class="hero-meta">
+            <span>Havertown, PA</span>
+            <span>Annual Summer Event</span>
+            <span>Community-Driven Charitable Giving</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-labelledby="totalRaisedHeading">
+          <div class="hero-card-header">
+            <div class="hero-card-title" id="totalRaisedHeading">
+              Total Raised to Date
+            </div>
+            <div class="hero-card-pill">
+              <span class="dot"></span>
+              Live since Year 1
+            </div>
+          </div>
+
+          <!-- TODO: Replace 000,000 with your real total -->
+          <div class="total-amount">
+            <span class="currency">$</span><span id="totalRaised">000,000</span>
+          </div>
+
+          <p class="total-caption">
+            Thanks to hundreds of friends and neighbors who show up, give generously, and keep the tradition going.
+          </p>
+
+          <div class="years-row">
+            <span><strong>10</strong> years of Havertown House Hop</span>
+            <span class="chip">All-time total across every charity</span>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar"></div>
+          </div>
+
+          <div class="impact-stats">
+            <div class="impact-item">
+              <div class="impact-label">Events Hosted</div>
+              <div class="impact-value"><span class="accent">10</span> summers</div>
+            </div>
+            <div class="impact-item">
+              <div class="impact-label">Charities Supported</div>
+              <div class="impact-value"><span class="accent" id="charityCount">8+</span> organizations</div>
+            </div>
+            <div class="impact-item">
+              <div class="impact-label">Neighbors & Friends</div>
+              <div class="impact-value">Countless good vibes</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Impact Timeline -->
+      <section id="impact">
+        <div class="section-eyebrow">Our Impact</div>
+        <h2 class="section-title">Ten Years of Backyard Parties for a Cause</h2>
+        <p class="section-lead">
+          Every year, Havertown House Hop has rallied our community around a different cause. We don’t break out totals by charity — this night has always been about the collective effort and shared impact.
+        </p>
+
+        <div class="timeline-grid">
+          <!-- You can customize these to reflect each year’s story -->
+          <article class="year-card">
+            <div class="year-chip">
+              <span>Year 1</span>
+              <span class="bubble"></span>
+            </div>
+            <h3 class="year-title">The first hop</h3>
+            <p class="year-body">
+              It started as a simple idea: one route, a few houses, and a desire to turn a fun summer night into something bigger.
+            </p>
+          </article>
+
+          <article class="year-card">
+            <div class="year-chip">
+              <span>Year 3</span>
+              <span class="bubble"></span>
+            </div>
+            <h3 class="year-title">Growing the route</h3>
+            <p class="year-body">
+              More hosts, more stops, more friends. By year three, the House Hop became a circled date on the neighborhood calendar.
+            </p>
+          </article>
+
+          <article class="year-card">
+            <div class="year-chip">
+              <span>Year 5</span>
+              <span class="bubble"></span>
+            </div>
+            <h3 class="year-title">Doubling down on giving</h3>
+            <p class="year-body">
+              We expanded our fundraising, added raffles and auction items, and significantly increased the total we could donate.
+            </p>
+          </article>
+
+          <article class="year-card">
+            <div class="year-chip">
+              <span>Year 8</span>
+              <span class="bubble"></span>
+            </div>
+            <h3 class="year-title">New charities, same mission</h3>
+            <p class="year-body">
+              Each year we highlight a different cause, keeping the event fresh while staying rooted in community generosity.
+            </p>
+          </article>
+
+          <article class="year-card">
+            <div class="year-chip">
+              <span>Year 10</span>
+              <span class="bubble"></span>
+            </div>
+            <h3 class="year-title">A decade milestone</h3>
+            <p class="year-body">
+              Ten years of sun-soaked backyards, music, and meaningful giving — with an all-time total we’re incredibly proud of.
+            </p>
+          </article>
+        </div>
+
+        <p class="timeline-note">
+          Note: The total shown above represents <strong>combined giving across all ten years and all charities.</strong> We intentionally keep individual charity totals private and focus on the collective impact.
+        </p>
+      </section>
+
+      <!-- Charities -->
+      <section id="charities">
+        <div class="section-eyebrow">Charities</div>
+        <h2 class="section-title">Organizations We’ve Supported</h2>
+        <p class="section-lead">
+          Over the years, Havertown House Hop has helped support a mix of local and national organizations, from community groups and health-focused foundations to causes close to our friends and families.
+        </p>
+
+        <div class="charities-layout">
+          <div class="charities-card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.3rem;">Charities & Causes</h3>
+            <p style="font-size: 0.9rem; color: rgba(36,59,83,0.85);">
+              Here’s a sample of the organizations that have received support from Havertown House Hop:
+            </p>
+
+            <ul class="charities-list">
+              <!-- TODO: Replace these with your real charities -->
+              <li><span class="dot"></span><span>Example Local Family Support Fund</span></li>
+              <li><span class="dot"></span><span>Example Childhood Cancer Foundation</span></li>
+              <li><span class="dot"></span><span>Example Mental Health & Wellness Group</span></li>
+              <li><span class="dot"></span><span>Example Community Food Program</span></li>
+              <li><span class="dot"></span><span>Example Education & Scholarship Fund</span></li>
+              <li><span class="dot"></span><span>Example Memorial or Tribute Fund</span></li>
+            </ul>
+
+            <p class="note-text">
+              We’re grateful for the work these organizations do every day — and humbled that our summer tradition can play a small part in supporting them.
+            </p>
+          </div>
+
+          <div class="quote-card">
+            <p>
+              <strong>Why don’t we list amounts per charity?</strong>
+            </p>
+            <p>
+              From day one, House Hop has been about community and connection first. We celebrate the <em>overall impact</em> we create together and keep individual charity totals private out of respect for the organizations and the families connected to them.
+            </p>
+            <p style="margin-top: 0.5rem;">
+              If you’d like to learn more about a specific charity we’ve supported in a given year, feel free to reach out directly — we’re always happy to share how to get involved.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / How it works -->
+      <section id="about">
+        <div class="section-eyebrow">About the Event</div>
+        <h2 class="section-title">What Is Havertown House Hop?</h2>
+        <p class="section-lead">
+          Once a year, a group of Havertown neighbors opens their homes for a “house hop” — a summer night where everyone follows a loose route, stops in at different backyards, and donates along the way.
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:0.5rem;">
+          <div class="charities-card">
+            <h3 style="font-size: 0.95rem; margin-bottom: 0.3rem;">How it works</h3>
+            <ul style="margin: 0; padding-left: 1rem; font-size:0.9rem; color:rgba(36,59,83,0.9);">
+              <li>Neighbors volunteer to host a stop on the route.</li>
+              <li>Friends and family grab the map and house-hop together.</li>
+              <li>Donations are collected online or in person for that year’s charity.</li>
+              <li>At the end of the night, we tally everything and celebrate the impact.</li>
+            </ul>
+          </div>
+
+          <div class="charities-card">
+            <h3 style="font-size: 0.95rem; margin-bottom: 0.3rem;">The vibe</h3>
+            <ul style="margin: 0; padding-left: 1rem; font-size:0.9rem; color:rgba(36,59,83,0.9);">
+              <li>Laid-back, summer-evening energy.</li>
+              <li>Backyard music, lights, and plenty of laughs.</li>
+              <li>Friends bringing friends — and making new ones along the way.</li>
+              <li>A reminder that doing good can feel really, really fun.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          © <span id="yearNow"></span> Havertown House Hop · All rights reserved.
+        </div>
+        <div>
+          Have questions or want to host? <span style="white-space:nowrap;">Contact the organizers.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    // OPTIONAL: If you’d like to manage the total via JS, you can do it here.
+    // For now, it just reads the static value in the HTML.
+    //
+    // Example: document.getElementById("totalRaised").textContent = "125,000";
+  </script>
+</body>
+</html>
